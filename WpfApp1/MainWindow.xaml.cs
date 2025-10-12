@@ -19,6 +19,7 @@ namespace WpfApp1
             if (sender == null) return;
             if (MainInkCanvas.EditingMode != InkCanvasEditingMode.Ink) 
                 MainInkCanvas.EditingMode = InkCanvasEditingMode.Ink;
+
             switch ((sender as Border).Name)
             {
                 case "Red":
