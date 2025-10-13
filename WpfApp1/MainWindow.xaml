@@ -6,23 +6,51 @@
         xmlns:local="clr-namespace:WpfApp1"
         mc:Ignorable="d"
         Title="MainWindow" Height="600" Width="800">
+
     <DockPanel LastChildFill="True">
-        <Border BorderBrush="Red" BorderThickness="1" Padding="3" Margin="5" CornerRadius="5" DockPanel.Dock="Top">
+        <Expander  DockPanel.Dock="Top">
             <StackPanel Orientation="Horizontal">
-            <Button Name="DrawButton" Content="Рисовать" Click="DrawButton_Click" Margin="3" Padding="3"></Button>
-            <Button Name="EraseButton" Content="Стереть" Click="EraseButton_Click" Margin="3" Padding="3"></Button>
-            <Button Name="Clear" Content="Очистить экран" Click="Clear_Click" Margin="3" Padding="3"></Button>
-            <WrapPanel>
-                <Border Name="Red" Background="Red" Padding="12" Margin="3" MouseLeftButtonDown="ChangeColor_MouseLeftButtonDown"></Border>
-                <Border Name="Green" Background="Green" Padding="12" Margin="3" MouseLeftButtonDown="ChangeColor_MouseLeftButtonDown"></Border>
-                <Border Name="Blue" Background="Blue" Padding="12" Margin="3" MouseLeftButtonDown="ChangeColor_MouseLeftButtonDown"></Border>
-                <Border Name="Black" Background="Black" Padding="12" Margin="3" MouseLeftButtonDown="ChangeColor_MouseLeftButtonDown"></Border>
-            </WrapPanel>
+                <GroupBox Header="Режим">
+                    <StackPanel>
+                        <Button Name="DrawButton" Content="Рисовать" Click="DrawButton_Click" Margin="3" Padding="3"></Button>
+                        <Button Name="EraseButton" Content="Стереть" Click="EraseButton_Click" Margin="3" Padding="3"></Button>
+                        <Button Name="ClearButton" Content="Очистить поле" Click="ClearButton_Click" Margin="3" Padding="3"></Button>
+                    </StackPanel>
+                </GroupBox>
+                <Border BorderThickness="3" CornerRadius="3" Margin="3">
+                    <Border.BorderBrush>
+                        <LinearGradientBrush >
+                            <GradientStop Color="LightPink" Offset="0"></GradientStop>
+                            <GradientStop Color="LightGreen" Offset="0.5"></GradientStop>
+                            <GradientStop Color="LightBlue" Offset="1"></GradientStop>
+                        </LinearGradientBrush>
+                    </Border.BorderBrush>
+                    <Grid MinWidth="100" Width="200">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"></RowDefinition>
+                            <RowDefinition Height="*"></RowDefinition>
+                            <RowDefinition Height="*"></RowDefinition>
+                            <RowDefinition Height="*"></RowDefinition>
+                        </Grid.RowDefinitions>
+                    
+                        <Slider Name="SliderRed" ValueChanged="SliderColor_ValueChanged" Grid.Row="0" Minimum="0" Maximum="255" Margin="3" Background="Red"></Slider>
+                        <Slider Name="SliderGreen" ValueChanged="SliderColor_ValueChanged" Grid.Row="1" Minimum="0" Maximum="255" Margin="3, 0, 3, 3" Background="Green"></Slider>
+                        <Slider Name="SliderBlue" ValueChanged="SliderColor_ValueChanged" Grid.Row="2" Minimum="0" Maximum="255" Margin="3, 0, 3, 3" Background="Blue"></Slider>
+                        <Rectangle Name="RectCurrentColor" Fill="Black" Grid.Row="3" MinHeight="20" Margin="3, 0, 3, 3" ></Rectangle>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </Expander>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Height="auto">
+            <StatusBar Margin="5">
+                <StatusBarItem>
+                    <TextBlock Name="StatusPosition" Text="Position: "></TextBlock>
+                </StatusBarItem>
+            </StatusBar>
         </StackPanel>
-        </Border>
-        <Border Background="LightGray" BorderBrush="Red" BorderThickness="1" Margin="5, 0, 5, 5" CornerRadius="5">
+        <Border BorderBrush="Black" BorderThickness="2">
             <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-                <InkCanvas Name="MainInkCanvas" Background="LightGray" Margin="1" EditingMode="Ink"></InkCanvas>
+                <InkCanvas Name="inkCanvas" MouseMove="inkCanvas_MouseMove" Cursor="Pen" ForceCursor="True" UseCustomCursor="True"></InkCanvas>
             </ScrollViewer>
         </Border>
     </DockPanel>

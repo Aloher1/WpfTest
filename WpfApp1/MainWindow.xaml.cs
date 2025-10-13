@@ -14,41 +14,34 @@ namespace WpfApp1
         {
             InitializeComponent();
         }
-        private void ChangeColor_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            if (sender == null) return;
-            if (MainInkCanvas.EditingMode != InkCanvasEditingMode.Ink) 
-                MainInkCanvas.EditingMode = InkCanvasEditingMode.Ink;
-
-            switch ((sender as Border).Name)
-            {
-                case "Red":
-                    MainInkCanvas.DefaultDrawingAttributes.Color = Colors.Red;
-                    break;
-                case "Green":
-                    MainInkCanvas.DefaultDrawingAttributes.Color = Colors.Green;
-                    break;
-                case "Blue":
-                    MainInkCanvas.DefaultDrawingAttributes.Color = Colors.Blue;
-                    break;
-                case "Black":
-                    MainInkCanvas.DefaultDrawingAttributes.Color = Colors.Black;
-                    break;
-            }
-        }
+        
         private void DrawButton_Click(object sender, RoutedEventArgs e)
         {
-            MainInkCanvas.EditingMode = InkCanvasEditingMode.Ink;
+            inkCanvas.EditingMode = InkCanvasEditingMode.Ink;
+            inkCanvas.Cursor = Cursors.Pen;
         }
 
         private void EraseButton_Click(object sender, RoutedEventArgs e)
         {
-            MainInkCanvas.EditingMode = InkCanvasEditingMode.EraseByPoint;
+            inkCanvas.EditingMode = InkCanvasEditingMode.EraseByPoint;
+            inkCanvas.Cursor = Cursors.Hand;
         }
 
-        private void Clear_Click(object sender, RoutedEventArgs e)
+        private void ClearButton_Click(object sender, RoutedEventArgs e)
         {
-            MainInkCanvas.Strokes.Clear();
+            inkCanvas.Strokes.Clear();            
+        }
+
+        private void inkCanvas_MouseMove(object sender, MouseEventArgs e)
+        {
+            Point mousePostion = e.GetPosition(inkCanvas);
+            StatusPosition.Text = $"Position: {(int)mousePostion.X}, {(int)mousePostion.Y}";
+        }
+        private void SliderColor_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+        {
+            Color color = Color.FromRgb((byte)SliderRed.Value, (byte)SliderGreen.Value, (byte)SliderBlue.Value);
+            RectCurrentColor.Fill = new SolidColorBrush(color);
+            inkCanvas.DefaultDrawingAttributes.Color = color;
         }
     }
 }
