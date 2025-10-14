@@ -8,18 +8,18 @@
         Title="MainWindow" Height="600" Width="800">
 
     <DockPanel LastChildFill="True">
-        <Expander  DockPanel.Dock="Top">
+        <Expander  DockPanel.Dock="Top" Header="Tools">
             <StackPanel Orientation="Horizontal">
-                <GroupBox Header="Режим">
+                <Border BorderBrush="Red" BorderThickness="3" Margin="3" CornerRadius="3">
                     <StackPanel>
                         <Button Name="DrawButton" Content="Рисовать" Click="DrawButton_Click" Margin="3" Padding="3"></Button>
                         <Button Name="EraseButton" Content="Стереть" Click="EraseButton_Click" Margin="3" Padding="3"></Button>
                         <Button Name="ClearButton" Content="Очистить поле" Click="ClearButton_Click" Margin="3" Padding="3"></Button>
                     </StackPanel>
-                </GroupBox>
+                </Border>
                 <Border BorderThickness="3" CornerRadius="3" Margin="3">
                     <Border.BorderBrush>
-                        <LinearGradientBrush >
+                        <LinearGradientBrush>
                             <GradientStop Color="LightPink" Offset="0"></GradientStop>
                             <GradientStop Color="LightGreen" Offset="0.5"></GradientStop>
                             <GradientStop Color="LightBlue" Offset="1"></GradientStop>
