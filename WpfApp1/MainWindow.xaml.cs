@@ -43,5 +43,14 @@ namespace WpfApp1
             RectCurrentColor.Fill = new SolidColorBrush(color);
             inkCanvas.DefaultDrawingAttributes.Color = color;
         }
+
+        private void SliderThickness_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+        {
+            if (inkCanvas == null)
+                return;
+            inkCanvas.DefaultDrawingAttributes.Width = e.NewValue;
+            inkCanvas.DefaultDrawingAttributes.Height = e.NewValue;
+            ThicknessTextBlock.Text = $"Ширина: {(int)e.NewValue}";
+        }
     }
 }

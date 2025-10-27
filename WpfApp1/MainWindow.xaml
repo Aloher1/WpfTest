@@ -7,17 +7,63 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="600" Width="800">
 
+    <Window.Resources>
+        <BitmapImage x:Key="DrawIcon" UriSource="Images/drawing.png"></BitmapImage>
+        <BitmapImage x:Key="EraseIcon" UriSource="Images/eraser.png"></BitmapImage>
+        <BitmapImage x:Key="ClearIcon" UriSource="Images/clear.png"></BitmapImage>
+        <BitmapImage x:Key="PaintIcon" UriSource="Images/paint.png"></BitmapImage>
+
+        <Thickness x:Key="DefaultPadding">3</Thickness>
+        <Thickness x:Key="DefaultMargin">3</Thickness>
+        <Thickness x:Key="DefaultBorderThickness">3</Thickness>
+        <CornerRadius x:Key="DefaultCornerRadius">3</CornerRadius>
+
+        <Style x:Key="ExpanderToolsStyle" TargetType="Expander">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <ImageBrush ImageSource="{StaticResource PaintIcon}" Opacity="0.3" TileMode="Tile" Viewport="0 0 32 32" ViewportUnits="Absolute"></ImageBrush>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BorderStyle" TargetType="Border">
+            <Setter Property="BorderThickness" Value="{StaticResource DefaultBorderThickness}"/>
+            <Setter Property="Margin" Value="{StaticResource DefaultMargin}"/>
+            <Setter Property="CornerRadius" Value="{StaticResource DefaultCornerRadius}"/>
+        </Style>
+
+        <Style x:Key="ToolsButtonStyle" TargetType="Button">
+            <Setter Property="Margin" Value="{StaticResource DefaultMargin}"/>
+            <Setter Property="Padding" Value="{StaticResource DefaultPadding}"/>
+        </Style>
+    </Window.Resources>
+    
     <DockPanel LastChildFill="True">
-        <Expander  DockPanel.Dock="Top" Header="Tools">
+        <Expander DockPanel.Dock="Top" Header="Tools" Style="{StaticResource ExpanderToolsStyle}">
             <StackPanel Orientation="Horizontal">
-                <Border BorderBrush="Red" BorderThickness="3" Margin="3" CornerRadius="3">
+                <Border BorderBrush="Red" Style="{StaticResource BorderStyle}">
                     <StackPanel>
-                        <Button Name="DrawButton" Content="Рисовать" Click="DrawButton_Click" Margin="3" Padding="3"></Button>
-                        <Button Name="EraseButton" Content="Стереть" Click="EraseButton_Click" Margin="3" Padding="3"></Button>
-                        <Button Name="ClearButton" Content="Очистить поле" Click="ClearButton_Click" Margin="3" Padding="3"></Button>
+                        <Button Name="DrawButton" Click="DrawButton_Click" Style="{StaticResource ToolsButtonStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="{StaticResource DrawIcon}" Width="15" Height="15" Margin="0,0,3,0"></Image>
+                                <TextBlock Text="Рисовать" VerticalAlignment="Center"></TextBlock>
+                            </StackPanel>
+                        </Button>
+                        <Button Name="EraseButton" Click="EraseButton_Click" Style="{StaticResource ToolsButtonStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="{StaticResource EraseIcon}" Width="15" Height="15" Margin="0,0,2,0"></Image>
+                                <TextBlock Text="Стереть" VerticalAlignment="Center"></TextBlock>
+                            </StackPanel>
+                        </Button>
+                        <Button Name="ClearButton" Click="ClearButton_Click" Style="{StaticResource ToolsButtonStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="{StaticResource ClearIcon}" Width="15" Height="15" Margin="0,0,2,0"></Image>
+                                <TextBlock Text="Очистить поле" VerticalAlignment="Center"></TextBlock>
+                            </StackPanel>
+                        </Button>
                     </StackPanel>
                 </Border>
-                <Border BorderThickness="3" CornerRadius="3" Margin="3">
+                <Border Style="{StaticResource BorderStyle}">
                     <Border.BorderBrush>
                         <LinearGradientBrush>
                             <GradientStop Color="LightPink" Offset="0"></GradientStop>
@@ -33,16 +79,22 @@
                             <RowDefinition Height="*"></RowDefinition>
                         </Grid.RowDefinitions>
                     
-                        <Slider Name="SliderRed" ValueChanged="SliderColor_ValueChanged" Grid.Row="0" Minimum="0" Maximum="255" Margin="3" Background="Red"></Slider>
+                        <Slider Name="SliderRed" ValueChanged="SliderColor_ValueChanged" Grid.Row="0" Minimum="0" Maximum="255" Margin="{StaticResource DefaultMargin}" Background="Red"></Slider>
                         <Slider Name="SliderGreen" ValueChanged="SliderColor_ValueChanged" Grid.Row="1" Minimum="0" Maximum="255" Margin="3, 0, 3, 3" Background="Green"></Slider>
                         <Slider Name="SliderBlue" ValueChanged="SliderColor_ValueChanged" Grid.Row="2" Minimum="0" Maximum="255" Margin="3, 0, 3, 3" Background="Blue"></Slider>
                         <Rectangle Name="RectCurrentColor" Fill="Black" Grid.Row="3" MinHeight="20" Margin="3, 0, 3, 3" ></Rectangle>
                     </Grid>
                 </Border>
+                <Border BorderBrush="BlueViolet" Style="{StaticResource BorderStyle}">
+                    <StackPanel VerticalAlignment="Center" Margin="{StaticResource DefaultMargin}">
+                        <Slider Name="SliderThickness" ValueChanged="SliderThickness_ValueChanged" Orientation="Horizontal" Minimum="1" Maximum="50" Value="5" Width="100"></Slider>
+                        <TextBlock Name="ThicknessTextBlock" Text="Ширина: 5" Margin="{StaticResource DefaultMargin}" TextAlignment="Center"></TextBlock>
+                    </StackPanel>
+                </Border>
             </StackPanel>
         </Expander>
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Height="auto">
-            <StatusBar Margin="5">
+            <StatusBar Margin="{StaticResource DefaultMargin}">
                 <StatusBarItem>
                     <TextBlock Name="StatusPosition" Text="Position: "></TextBlock>
                 </StatusBarItem>
